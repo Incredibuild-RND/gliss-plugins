@@ -1,7 +1,8 @@
 # Getting someone set up with Gliss
 
 One-time setup on the person's computer. It needs three things: Git, the `gliss` client and a sign-in. Nothing else:
-no Python, Node.js, Docker, GitHub account or administrator rights.
+no Python, Node.js, Docker, GitHub account or administrator rights. Don't check for those or use them if they are there:
+Gliss builds, tests and runs the app.
 
 The current install commands for each system are in step 1 of https://docs.glissando.dev/for-ai-agents.md. Read that
 page as raw text (for example with `curl -fsSL`), because a summary can lose an exact command, and use its commands as
