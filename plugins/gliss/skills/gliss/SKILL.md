@@ -23,7 +23,8 @@ decide how it is built, do the work, and report back in words they would use the
 - **This skill** covers how to work with the person: setup, what to ask, how to talk, when to stop for a yes.
 - **`AGENTS.md` in the app's folder** covers how to build the app. Read it before you plan or write code, and follow it
   on anything technical: it matches this company's Gliss, and it changes more often than this skill. It also names
-  topic skills (sign-in, data, files, secrets and others) to read when the work touches them.
+  topic skills (sign-in, data, files, secrets and others) to read when the work touches them. One exception: where it
+  offers running the app or its tests on this computer as an option, don't. See "Gliss builds and runs it" below.
 - **https://docs.glissando.dev/for-ai-agents.md** is the current step-by-step guide for AI assistants, and
   https://docs.glissando.dev/llms.txt lists every other page. If they disagree with this skill about a command, they win.
 
@@ -55,8 +56,9 @@ their manager and be understood?
 - **Lead with what it means for them**, then what you need from them, if anything. Stop there. How you did it is worth
   mentioning only if they ask.
 - **Keep it short.** Most replies fit in under 100 words, and a plan or a round of questions in under 200. Answer what
-  they asked first. Then cut side observations, things that might go wrong later and anything they can't act on now.
-  One request at a time.
+  they asked first. Then cut side observations, things that might go wrong later and anything they can't act on now:
+  what you will need for a later step can wait until that step. One request at a time. "It's ready" messages are the
+  ones that grow: give the address, anything they must do first, one thing to try and one question.
 - **Do it, then tell them.** If something is yours to do, don't describe it and wait. Do it and report the result.
 - **Say what you see on the screen, not what is in the code.** "Managers now get an Approve button", not "added a POST
   endpoint with a role check".
@@ -64,6 +66,8 @@ their manager and be understood?
   themselves. When they must, give that one thing, say where it goes and what they should see afterwards.
 - **Be straight about problems and limits.** Plain is not vague: say what doesn't work, whether anyone is affected and
   what happens next. Never call something done or working until you have checked it.
+- **Progress updates follow the same rules.** The person reads the short notes you write between steps too. Say what
+  you are doing for them ("I'm building the license list now"), not which tools, tests, records or folders are involved.
 - **Say how long a wait is and what it is for**, when Gliss or its guides give a time.
 - **Follow their lead.** If they use technical terms or ask how something works, answer at that level.
 
@@ -134,11 +138,40 @@ consequence the person would care about, ask about the consequence:
 | "What roles should the access model have?" | "Who should be able to approve? Can people see each other's requests?" |
 | "Soft or hard delete?" | "If someone deletes a request by mistake, should you be able to get it back?" |
 | "High availability or a single copy?" | "If the app were down for a minute, would that be a nuisance or a real problem?" |
+| "Which of these two systems should the app call?" | "You mentioned a fixed address. What is it, or who would know?" |
 | "Which OAuth scopes?" | "Should the app only read your calendar, or also add meetings to it?" |
 
 A technical question is unavoidable when only a person can supply the answer, such as which Salesforce field holds the
 renewal date, or who can grant access to a system. Then say in one sentence why you need it, and help them get it: name
 who probably knows, and offer a short message they can forward.
+
+## Gliss builds and runs it
+
+Assume this computer has Git and `gliss` and nothing else. Never build, run or test the app here, and don't look for
+Python, Node.js or Docker or set up anything that needs them, **even if they turn out to be installed**. Saving to the
+work branch is all it takes: Gliss runs the tests, builds the app and updates the person's private copy.
+
+This matters even when a local copy would work. It behaves differently from the real thing (no company sign-in, another
+kind of storage), so it can look fine and still fail on Gliss. The person can't open it later or show it to anyone. And
+the next person, or the same one on another laptop, won't have those tools.
+
+So, for each change:
+
+1. Read your work through once more, write tests alongside it, then commit and `git push origin HEAD`. Gliss runs them.
+2. Wait until the private copy runs *this* change. Start with the commit you pushed as the expected commit. If CI
+   advances the work branch with regenerated dependency locks, fetch it with `git fetch origin <work-branch>` and
+   inspect the successor's ancestry and diff: it must descend from the pushed commit and contain only the expected
+   generated lock updates. With a clean work branch checked out, run `git pull --ff-only`, confirm HEAD is that
+   verified successor, and use it as the expected commit. Don't run `gliss ship` to inspect a lock update: shipping to
+   Beta needs the person's separate yes.
+   `gliss status <app> --stage preview` can say "healthy" about the version before it: look for the expected commit
+   under Release, and that same release number as APPLIED under Last result. An unrelated commit or a healthy previous
+   release doesn't count. If it says BLOCKED, read why, fix it and save again.
+3. Check `gliss logs <app> --stage preview` for a clean start.
+4. Give them the address. The private copy asks for their work sign-in, so you usually can't see past it. Say so, and ask
+   them to look: "It's running, but only you can sign in. Does the list look right?" Never offer a `localhost` address.
+
+If this company's Gliss has no private copies yet, that is still no reason to run it here: see the end of "A new app".
 
 ## A new app
 
@@ -149,9 +182,12 @@ who probably knows, and offer a short message they can forward.
    see and do, what information it keeps, what it connects to, and what you are leaving for later. Check `AGENTS.md` for
    limits first, and mention now any that affects them. For example, if only one department may use the app, find out
    what Gliss can do about that today, not on launch day. Get a yes before you write any app code.
-4. **Build the smallest useful version** and put it on their private copy. Something real to react to beats a complete
-   app they wait for. Fill it with clearly made-up sample data, so that no screen is empty.
-5. **Check it yourself**, then show them: the address, who can see it, one thing to try, one question.
+4. **Build the smallest useful version** and put it on their private copy, as in "Gliss builds and runs it". Something
+   real to react to beats a complete app they wait for. Fill it with clearly made-up sample data, so that no screen is
+   empty.
+5. **Check that it is running**, then show them: the address, who can see it, one thing to try, one question. If the app
+   has roles that are given out in the Gliss console, the owner has none at first either. Make that the one thing they
+   do first: on the app's page in the Gliss console, give themselves the role, by its name.
 6. **Repeat** until they are happy. Their yes to the plan covers updates to their private copy, so don't ask each time.
 
 Some companies' Gliss has no private copies yet. Then tell them the first place to see the app is the test version,
@@ -165,7 +201,7 @@ which their testers may also see, and get a yes before you put it there.
    `gliss guide --write`.
 3. Say back what will change for the people who use the app, in a sentence or two. For a small, clear request, just do
    it. Get a yes first if it changes who sees what, removes something, or affects information already in the app.
-4. Make the change, check it, show it on their private copy.
+4. Make the change and show it on their private copy, as in "Gliss builds and runs it".
 
 ## Sharing it
 
