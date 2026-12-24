@@ -1,0 +1,12 @@
+{
+  "name": "gliss",
+  "description": "Claude plugins for building company apps with Gliss",
+  "owner": { "name": "Gliss" },
+  "plugins": [
+    {
+      "name": "gliss",
+      "source": "./plugins/gliss",
+      "description": "Build, change, share and fix company apps on Gliss with Claude, in plain words. No engineering background needed."
+    }
+  ]
+}

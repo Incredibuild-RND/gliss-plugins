@@ -1,0 +1,8 @@
+{
+  "name": "gliss",
+  "description": "Build, change, share and fix company apps on Gliss with Claude, in plain words. No engineering background needed.",
+  "author": { "name": "Gliss", "url": "https://glissando.dev" },
+  "homepage": "https://docs.glissando.dev",
+  "repository": "https://github.com/Incredibuild-RND/gliss-plugins",
+  "keywords": ["gliss", "internal-apps"]
+}
