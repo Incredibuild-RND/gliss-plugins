@@ -4,6 +4,7 @@
   "author": { "name": "Gliss", "url": "https://glissando.dev" },
   "homepage": "https://docs.glissando.dev",
   "repository": "https://github.com/Incredibuild-RND/gliss-plugins",
+  "icon": "./.claude-plugin/icon.png",
   "license": "Apache-2.0",
   "keywords": ["gliss", "internal-apps"]
 }
