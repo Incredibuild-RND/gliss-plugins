@@ -40,3 +40,7 @@ The docs are at [docs.glissando.dev](https://docs.glissando.dev), and [Get help]
 ## For maintainers
 
 The skill is written and tested in the Gliss client's repository. Don't edit it here: change it there, then run `scripts/sync-skill.sh <checkout>` and commit. The plugin has no version number, so each commit here is an update for the people who have it.
+
+## Licence
+
+[Apache License 2.0](LICENSE). It covers the plugin in this repository, not the Gliss service or the Gliss name.
